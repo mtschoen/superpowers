@@ -1,7 +1,7 @@
 # The Fix Loop
 
 Part of superpowers:subagent-driven-development. The task review reported
-plan ❌, a Critical or Important finding, or a ⚠️ item you confirmed as a real
+spec ❌, a Critical or Important finding, or a ⚠️ item you confirmed as a real
 gap.
 
 Before the loop starts, two routes leave it immediately:

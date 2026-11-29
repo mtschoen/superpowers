@@ -54,8 +54,6 @@ CLAUDE.md.
 - Plans/specs as ephemeral scaffolding (brainstorming, writing-plans,
   executing-plans, finishing-a-development-branch plan-disposal step);
   upstream commits specs/plans permanently under docs/.
-- Plan-compliance verdict language throughout SDD (upstream keeps "spec"
-  framing in places).
 - docs-update step in finishing-a-development-branch (references our custom
   skill).
 - Parallel Dispatch (Worktree Isolation) section in SDD + softened red flag

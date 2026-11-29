@@ -1,7 +1,7 @@
 # Task Reviewer Prompt Template
 
 Use this template when dispatching a task reviewer subagent. The reviewer
-reads the task's diff once and returns two verdicts: plan compliance and
+reads the task's diff once and returns two verdicts: spec compliance and
 code quality.
 
 **Purpose:** Verify one task's implementation matches its requirements (nothing
@@ -9,7 +9,7 @@ more, nothing less) and is well-built (clean, tested, maintainable)
 
 ```
 Subagent (general-purpose):
-  description: "Review Task N (plan + quality)"
+  description: "Review Task N (spec + quality)"
   model: [MODEL — REQUIRED: choose per SKILL.md Model Selection; an omitted
          model silently inherits the session's most expensive one]
   prompt: |
@@ -22,7 +22,7 @@ Subagent (general-purpose):
 
     Read the task brief: [BRIEF_FILE]
 
-    Global constraints from the plan that bind this task:
+    Global constraints from the spec/design that bind this task:
     [GLOBAL_CONSTRAINTS]
 
     ## What the Implementer Claims They Built
@@ -91,7 +91,7 @@ Subagent (general-purpose):
     Re-running the suite to regenerate what you failed to read is not
     verification; illegibility of the evidence is not invalidation of it.
 
-    ## Part 1: Plan Compliance
+    ## Part 1: Spec Compliance
 
     Compare the diff against What Was Requested:
 
@@ -138,7 +138,7 @@ Subagent (general-purpose):
     it needs.
 
     Your final message is the report itself: begin directly with the
-    plan-compliance verdict. Every line is a verdict, a finding with
+    spec-compliance verdict. Every line is a verdict, a finding with
     file:line, or a check you ran — no preamble, no process narration,
     no closing summary.
 
@@ -160,9 +160,9 @@ Subagent (general-purpose):
 
     ## Output Format
 
-    ### Plan Compliance
+    ### Spec Compliance
 
-    - ✅ Plan compliant | ❌ Issues found: [what's missing/extra/misunderstood,
+    - ✅ Spec compliant | ❌ Issues found: [what's missing/extra/misunderstood,
       with file:line references]
     - ⚠️ Cannot verify from diff: [requirements you could not verify from the
       diff alone, and what the controller should check — report alongside the
@@ -193,7 +193,7 @@ Subagent (general-purpose):
   run by its absolute path, from the working tree you're executing in,
   prints the path; same file the implementer worked from)
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from
-  the plan's Global Constraints section: exact values, formats,
+  the plan's Global Constraints section or the spec: exact values, formats,
   and stated relationships between components (not process rules — those
   are already in this template)
 - `[REPORT_FILE]` — REQUIRED: the file the implementer wrote its detailed
@@ -205,5 +205,5 @@ Subagent (general-purpose):
   absolute path, from the working tree you're executing in, prints the unique
   path it wrote; the package never enters the controller's context)
 
-**Reviewer returns:** Plan Compliance verdict (✅/❌/⚠️), Strengths, Issues
+**Reviewer returns:** Spec Compliance verdict (✅/❌/⚠️), Strengths, Issues
 (Critical/Important/Minor), Task quality verdict
