@@ -88,14 +88,13 @@ Option 3, no disposal — work is paused.
 
 ### Plan Disposal (Options 1 and 2)
 
-Before merging or pushing, dispose of the plan file.
+Before merging or pushing, dispose of the plan and its spec, so the
+branch that lands no longer carries them.
 
-**1. Extract durable insight, if any.** Most plans are nearly empty
-by this point — phases were pruned during execution and only the
-header plus the final phase's struck-through tasks remain. Review
-the branch's work — the code diff (`git diff <base>..HEAD`), the
-commit messages, and whatever's left in the plan — and ask: does
-this work expose anything that should outlast the scaffolding?
+**1. Extract durable insight, if any.** Review the branch's work — the
+code diff (`git diff <base>..HEAD`), the commit messages, and the plan —
+and ask: does this work expose anything that should outlast the
+scaffolding?
 
 Examples of insight worth folding into proper docs:
 - A new abstraction or pattern → README / ARCHITECTURE.md
@@ -116,13 +115,20 @@ doc statement false (a renamed flag in the README, a changed command in
 CLAUDE.md, a stale docstring)? Fix drift now, in this branch, before it
 merges. See the docs-update skill for the per-surface check.
 
-**2. Delete the plan file and the spec it names** (the header's `Spec:`
-line; add `git rm <spec-file>` to the commands below when it exists).
+**2. Delete the plan and spec files this branch added.** List them from
+the diff, not from memory, so a plan nobody mentioned is still caught:
+
+```bash
+git diff --name-only --diff-filter=A <base>..HEAD -- docs/superpowers/plans docs/superpowers/specs
+```
+
+If your human partner keeps plans elsewhere, the files are the plan and
+the spec its header's `Spec:` line names.
 
 If insight was folded in:
 
 ```bash
-git rm docs/superpowers/plans/<plan-file>.md
+git rm <plan and spec files listed above>
 git add <docs touched in step 1>
 git commit -m "docs: <feature> (dispose plan, fold insight into <doc>)"
 ```
@@ -130,7 +136,7 @@ git commit -m "docs: <feature> (dispose plan, fold insight into <doc>)"
 If no docs were touched:
 
 ```bash
-git rm docs/superpowers/plans/<plan-file>.md
+git rm <plan and spec files listed above>
 git commit -m "chore: remove implementation plan for <feature>"
 ```
 

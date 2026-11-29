@@ -21,19 +21,12 @@ The plan is **scaffolding**: thorough enough to guide implementation, transient 
 ## Plan Lifecycle
 
 A plan is scaffolding for implementation, not durable documentation.
-Three moments matter:
+Two moments matter:
 
 **Birth:** This skill distills the brainstorming spec's intent into the
 plan's header (`Goal:` / `Architecture:` / `Tech Stack:`) and names the
 spec on the header's `Spec:` line. The spec stays in the tree while the
 work runs, because executors rule against it.
-
-**During execution:** Each commit that completes tasks flips those
-tasks' checkboxes from `- [ ]` to `- [x]`. The *next* commit
-(typically the start of the next phase) opens by deleting the prior
-phase's now-completed tasks plus any preamble that only served them.
-Pruning lags the work by one commit so each commit's diff narrates
-what it accomplished.
 
 **Death:** At branch-finish time, the plan and its spec are deleted. Before
 deletion, any durable insight (new abstractions, novel testing
@@ -142,19 +135,7 @@ owns the code, in that task's own step style.]
 
 ## Task Structure
 
-**Optional phase grouping.** When tasks cluster into milestones,
-group them under `## Phase N: <name>` headers (see example below).
-Phases are the pruning unit during execution — when a phase's tasks
-all complete, the *next* commit deletes the whole phase from the
-plan. Skip phase headers for small plans where everything is one
-phase; in that case no mid-execution pruning happens, and the plan
-gets deleted whole at branch-finish.
-
 ````markdown
-## Phase 1: <phase name>     <!-- optional; only when phase grouping helps -->
-
-[Optional preamble for the phase]
-
 ### Task N: [Component Name]
 
 **Files:**
@@ -205,8 +186,7 @@ git commit -m "feat: add specific feature"
 Behavior a plan changes is usually described somewhere - a README usage
 line, a CLAUDE.md command, a docstring. A plan that ships those changes
 but not the doc updates ships drift. Include an explicit **Documentation**
-task near the end of each feature (or each phase that alters
-externally-described behavior):
+task near the end of each feature:
 
 - [ ] **Update docs affected by this feature** - run the docs-update
   check across README, CLAUDE.md / AGENTS.md, in-repo docs, and inline

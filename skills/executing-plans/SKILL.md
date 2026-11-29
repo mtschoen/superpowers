@@ -246,11 +246,8 @@ by its absolute path, from the working tree you're executing in (MERGE_BASE = th
 available model — the whole-branch review is a judgment task — using
 superpowers:requesting-code-review's
 [code-reviewer.md](../requesting-code-review/code-reviewer.md), with the
-package path, the plan and spec paths, the workspace's saved
-`task-*-brief.md` files (phase pruning removed completed tasks from the
-plan file; the briefs are the only copy of their requirements), the
-plan's Global Constraints, the plan's
-Review Focus section verbatim if it has one (the input classes and failure modes the plan's
+package path, the plan and spec paths, the plan's Review Focus section
+verbatim if it has one (the input classes and failure modes the plan's
 tests do not exercise — the reviewer checks each deliberately), and a
 pointer to the ledger's `Ruling:` lines so it can weigh the calls you
 made. Specify the model
@@ -310,25 +307,6 @@ plan's workspace directory — the git history is the record now. Sibling
 directories belong to other plans; leave them alone.
 
 Use superpowers:finishing-a-development-branch.
-
-## Plan File Cadence
-
-The plan file is scaffolding (superpowers:writing-plans, "Plan
-Lifecycle").
-
-- **Per-task commit:** flip the task's step checkboxes from `- [ ]` to
-  `- [x]` in the plan file as part of that task's commit.
-- **Per-phase boundary:** when every task in a phase is complete, the next
-  commit opens by deleting that phase from the plan, with any preamble
-  that only served it. Pruning lags by one commit so each diff narrates
-  what it accomplished.
-- **At branch-finish:** the plan file and the spec it names are deleted;
-  see superpowers:finishing-a-development-branch, "Plan Disposal".
-
-**Done means done.** Before declaring the work complete: no leftover
-`- [ ]` in the plan; every deviation fixed in the code or recorded as a
-`Ruling:` line; and the code reads clearly enough to stand without the
-plan.
 
 ## Common Rationalizations
 
