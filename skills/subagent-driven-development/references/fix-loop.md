@@ -70,8 +70,7 @@ the cross-task context the reviewer lacks:
   ledger it as `Task <N>: Ruling: <finding> — <what you decided and why>`,
   and carry it into the next task's dispatch. Parking a structural failure
   silently lets every dependent task build on it. Stop only when the defect
-  leaves every path forward a guess, or when the ruling would invalidate
-  the remaining tasks or change the plan's approach.
+  leaves every path forward a guess.
 
 Adjudicate only at the cap. Adjudicating earlier to end a loop is
 pre-judging with a different name. Every adjudication is a ledger entry —
