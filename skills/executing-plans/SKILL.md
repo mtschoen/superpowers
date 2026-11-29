@@ -192,7 +192,7 @@ not a formality — a test that passes before the implementation exists is
 a finding about the test.
 
 Every step that runs a command has an `Expected:` line. Run the command,
-read its output, and compare. Four outcomes:
+read its output, and compare. Three outcomes:
 
 - **Matches.** Next step.
 - **The code is wrong.** Use superpowers:systematic-debugging. Find the
@@ -202,14 +202,9 @@ read its output, and compare. Four outcomes:
   cannot work. Rule on the smallest change that satisfies the spec, ledger
   it as `Task <N>: Ruling: <finding> — <what you decided and why>`, and
   continue. The ruling is carried, not remembered: later tasks that touch
-  the same interface read it from the ledger.
-- **Bugged behavior as planned.** You followed the plan exactly and the
-  result is buggy: the plan has a defect. Fix the bug and ledger the
-  ruling in the form "the plan said X but X produces Y; I did Z instead"
-  so your human partner sees it. Don't carry buggy code forward, and
-  don't ratify the bug by updating the plan to match. If the fix changes
-  the plan's approach or invalidates later tasks, that is a stop, not a
-  ruling.
+  the same interface read it from the ledger. A bug the plan's own code
+  produces is this case too: fix it and ledger the ruling; never carry it
+  forward, and never edit the plan to match it.
 
 Commit as the plan's commit steps say. A task that spans several commits
 is fine; BASE is what the review range is cut from, never `HEAD~1`.
