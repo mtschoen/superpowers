@@ -49,7 +49,7 @@ Create a todo per step. Steps 5–7 run only on their stated condition.
    partner asks. Search open and closed issues for the symptoms per
    `references/github-issues.md`. Show matches and suggest adding the
    report to the closest as a comment. If none match, fill
-   `templates/issue.md`. Either way, scrub and audit the complete
+   `templates/issue.md`. Scrub and audit the complete
    outward text until CLEAN, even with no bundle, per that reference;
    publish only after approval. `gh` cannot attach files; hand over a
    bundle's path.
@@ -100,8 +100,8 @@ yourself in step 3 and which findings to lead with in the verdict.
   mention that a bundle is available on request. No advice to your
   partner either.
 - **Approval gates.** No archive before your partner has seen the scrub
-  log and file list. No issue or comment before a CLEAN audit and their
-  approval of the exact text.
+  log and file list. No issue or comment before a CLEAN audit and
+  approval of the exact text; none with a placeholder summary.
 - **Intake before analysis.** Nothing in steps 2–7 starts until your
   partner has answered. If they are away, write the questions and stop.
   A statement you reconstructed for them is not an answer. An

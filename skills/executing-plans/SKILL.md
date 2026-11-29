@@ -124,7 +124,8 @@ The workspace and ledger are shared with superpowers:subagent-driven-development
 and the new one resumes from the same ledger.
 
 - Each plan owns a workspace: at skill start, run
-  `bash ../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` — it
+  `bash ../subagent-driven-development/scripts/sdd-workspace PLAN_FILE` by its
+  absolute path, from the working tree you're executing in — it
   prints the plan's git-ignored directory
   (`<repo-root>/.superpowers/sdd/<plan-basename>/`), home to every
   artifact for THIS plan: ledger, briefs, review packages. Another plan's
@@ -170,7 +171,8 @@ in the workspace and read its tail; read a brief, not the whole plan.
 
 ### 1. Take the task
 
-- Run this skill's `bash scripts/task-start PLAN_FILE N`. It prints the brief
+- Run this skill's `bash scripts/task-start PLAN_FILE N` by its absolute path,
+  from the working tree you're executing in. It prints the brief
   path and BASE (the commit the task's range is cut from) in one call.
   Read the brief for every task, including ones you remember from setup:
   what you remember is a summary, the brief has the exact values,
@@ -202,12 +204,12 @@ read its output, and compare. Four outcomes:
   continue. The ruling is carried, not remembered: later tasks that touch
   the same interface read it from the ledger.
 - **Bugged behavior as planned.** You followed the plan exactly and the
-  result is buggy. The plan has a defect. Fix the bug, which means
-  deviating from the plan, and ledger the ruling in the form "the plan
-  said X but X produces Y; I did Z instead" so your human partner sees
-  it. Don't carry buggy code forward, and don't ratify the bug by
-  updating the plan to match. If the fix changes the plan's approach or
-  invalidates later tasks, that is a stop, not a ruling.
+  result is buggy: the plan has a defect. Fix the bug and ledger the
+  ruling in the form "the plan said X but X produces Y; I did Z instead"
+  so your human partner sees it. Don't carry buggy code forward, and
+  don't ratify the bug by updating the plan to match. If the fix changes
+  the plan's approach or invalidates later tasks, that is a stop, not a
+  ruling.
 
 Commit as the plan's commit steps say. A task that spans several commits
 is fine; BASE is what the review range is cut from, never `HEAD~1`.
@@ -230,7 +232,7 @@ the claim. If any item is missing, the task is not complete: finish it.
 ### 4. Complete the task
 
 Run this skill's `bash scripts/task-done PLAN_FILE N BASE -- <test command>`
-with the test command the brief names for the whole task. It runs the
+by its absolute path, from the working tree you're executing in, with the test command the brief names for the whole task. It runs the
 tests, keeps the full output in the workspace, prints the tail, and — only
 if they pass — appends the completion line to the ledger:
 
@@ -242,7 +244,7 @@ mark the todo complete and take the next task.
 ## Final Review
 
 Run `bash ../subagent-driven-development/scripts/review-package PLAN_FILE MERGE_BASE HEAD`
-(MERGE_BASE = the commit the branch started from, e.g.
+by its absolute path, from the working tree you're executing in (MERGE_BASE = the commit the branch started from, e.g.
 `git merge-base main HEAD`) and review from the file it prints.
 
 **With a subagent tool:** dispatch the reviewer on the most capable
@@ -250,9 +252,9 @@ available model — the whole-branch review is a judgment task — using
 superpowers:requesting-code-review's
 [code-reviewer.md](../requesting-code-review/code-reviewer.md), with the
 package path, the plan and spec paths, the workspace's saved
-`task-*-brief.md` files (phase pruning has already removed completed
-tasks' requirements from the plan file, and the briefs are the only copy
-of what each task required), the plan's Global Constraints, the plan's
+`task-*-brief.md` files (phase pruning removed completed tasks from the
+plan file; the briefs are the only copy of their requirements), the
+plan's Global Constraints, the plan's
 Review Focus section verbatim if it has one (the input classes and failure modes the plan's
 tests do not exercise — the reviewer checks each deliberately), and a
 pointer to the ledger's `Ruling:` lines so it can weigh the calls you
@@ -317,26 +319,21 @@ Use superpowers:finishing-a-development-branch.
 ## Plan File Cadence
 
 The plan file is scaffolding (superpowers:writing-plans, "Plan
-Lifecycle"), and its pruning rhythm records in git when each piece of
-work happened. The ledger is your memory; the plan file's diffs are the
-narrative.
+Lifecycle").
 
-- **Per-task commit:** when a task's steps are complete, flip its steps'
-  checkboxes from `- [ ]` to `- [x]` in the plan file as part of that
-  task's commit, so the diff shows completion at the moment it happened.
+- **Per-task commit:** flip the task's step checkboxes from `- [ ]` to
+  `- [x]` in the plan file as part of that task's commit.
 - **Per-phase boundary:** when every task in a phase is complete, the next
-  commit (typically the start of the next phase) opens by deleting the
-  completed phase from the plan, including any preamble that only served
-  it. Pruning lags by one commit so each commit's diff narrates what it
-  accomplished.
+  commit opens by deleting that phase from the plan, with any preamble
+  that only served it. Pruning lags by one commit so each diff narrates
+  what it accomplished.
 - **At branch-finish:** the plan file and the spec it names are deleted;
   see superpowers:finishing-a-development-branch, "Plan Disposal".
 
 **Done means done.** Before declaring the work complete: no leftover
-`- [ ]` in the plan; every deviation either fixed in the code or recorded
-as a `Ruling:` line, never silently rationalized; and the code reads
-clearly enough to stand without the plan. Good code is self-documenting:
-the lasting artifacts are real documentation and code.
+`- [ ]` in the plan; every deviation fixed in the code or recorded as a
+`Ruling:` line; and the code reads clearly enough to stand without the
+plan.
 
 ## Common Rationalizations
 
@@ -347,62 +344,10 @@ the lasting artifacts are real documentation and code.
 | "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
 | "The plan is wrong here, I'll just do the right thing" | Do the right thing and ledger the ruling. Unledgered deviation is a decision made in secret. |
 | "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
-| "Let me check in before the next task" | They chose inline to spend less. Progress prompts spend their time instead. Only the four stops stop you. |
+| "Let me check in before the next task" | They chose inline to spend less. Progress prompts spend their time instead. Only the five stops stop you. |
 | "I read my own diff carefully; the final reviewer is redundant" | Same author, same blind spots. The reviewer is the only fresh context this run buys. |
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
 | "Subagents are slow and expensive, I'll skip the final review too" | Inline already removed the per-task reviewers. One review of the whole branch is the floor, not the ceiling. |
 | "The reviewer said Minor, so it's Minor" | The label graded the spec's silence. Grade what the person gets. Re-grade, then gate. |
 | "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. Without it you have a diff and a hope. |
 | "I'll fix the minors too while I'm in there" | Every minor you fix is a test, a fix, and a suite run your partner did not ask for. Ledger them; your partner decides. |
-
-## Example Workflow
-
-```
-You: I'm using the executing-plans skill to implement this plan inline.
-
-[Setup: worktree verified]
-[Read plan once: docs/superpowers/plans/feature-plan.md; spec read]
-[Resolve workspace: sdd-workspace docs/superpowers/plans/feature-plan.md — no ledger inside, fresh start]
-[Pre-flight scan: 2 shared-interface rows, 4 self-consistency rows, clean; written to ledger]
-[Create todos for all tasks]
-
-Task 1: Hook installation script
-
-[task-start plan 1 → brief read; BASE a1b2c3d]
-[Step 1: write failing test — written]
-[Step 2: run it — FAIL: install_hook not defined. Matches Expected.]
-[Step 3: implement — written]
-[Step 4: run it — PASS 1/1. Matches Expected.]
-[Step 5: commit — d4e5f6a]
-[Contract: tests ran, output read, no deviations]
-[task-done plan 1 a1b2c3d -- npm test -- hooks → ledger: Task 1: complete (commits a1b2c3d..d4e5f6a, tests: npm test -- hooks → 1/1 pass)]
-
-Task 2: Recovery modes
-
-[task-start plan 2 → brief read; BASE d4e5f6a]
-[Step 2: run failing test — FAIL, but on an import error: Task 1 exported
- installHook, brief consumes install_hook]
-[Ruling: brief's consumer name is a typo against Task 1's Produces block;
- use installHook — Ledger: Task 2: Ruling: install_hook → installHook — matches Task 1 Produces — cost if wrong: one rename]
-[Steps 2-5 as planned; commit b7c8d9e]
-[task-done plan 2 d4e5f6a -- npm test -- recovery → ledger: Task 2: complete (commits d4e5f6a..b7c8d9e, tests: npm test -- recovery → 8/8 pass)]
-
-...
-
-[After all tasks: review-package plan MERGE_BASE HEAD; dispatch code-reviewer, most capable model]
-Reviewer: One Important finding — progress reporting interval hardcoded. Two Minor.
-[Re-grade: Important stands; minors → ledger as deferred]
-[Fix pass: test_progress_interval_configurable RED → extract PROGRESS_INTERVAL → GREEN; suite 12/12; commit]
-[Ledger: Final: fixed hardcoded interval — test_progress_interval_configurable RED→GREEN, suite 12/12]
-
-Rulings I made:
-- Task 2: install_hook → installHook (brief typo; cost if wrong: one rename)
-
-Deferred minors:
-- README lacks a usage example
-- recovery.js could split verify/repair into two files
-
-[Delete this plan's workspace — the record now lives in git]
-
-Using superpowers:finishing-a-development-branch.
-```

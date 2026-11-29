@@ -92,8 +92,8 @@ agent shares one working tree, so one agent's edits or `git add` can
 silently clobber another's mid-flight changes, even on disjoint files.
 
 For write fan-outs, give each agent its own git worktree (`isolation:
-"worktree"`). See **superpowers:subagent-driven-development**'s "Parallel
-Dispatch (Worktree Isolation)" section for the discipline this requires:
+"worktree"`). See **superpowers:subagent-driven-development**'s
+`references/parallel-dispatch.md` for the discipline this requires:
 the pre-dispatch checklist, verifying isolation held after each agent
 returns, and merging results back with cherry-pick.
 
