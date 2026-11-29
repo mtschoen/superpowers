@@ -13,8 +13,11 @@ shared parent working tree.
 
 Run this check **before every parallel dispatch batch**:
 
-1. **Commit (or inline) every file the prompt references.** Worktrees check out from a git commit — untracked **or git-ignored** files in the parent working tree are **invisible** to the worktree. The plan's workspace (`.superpowers/sdd/<plan-basename>/`) is git-ignored scratch, so a worktree-isolated implementer cannot read a brief or report left there: it will either fail to find it or silently fall back to the parent path, breaking isolation entirely. For worktree dispatch, **paste the task's full text inline in the prompt** rather than handing it a brief-file path it can't see — or write the brief to a tracked path and commit it before dispatching.
-   - Run `git status` and verify that any file paths mentioned in your prompt are tracked and committed.
+1. **The plan's workspace is invisible to a worktree.** A worktree checks out from a git commit, so untracked and git-ignored files in your working tree do not exist there. The plan's workspace (`.superpowers/sdd/<plan-basename>/`) is git-ignored, so a worktree-isolated implementer can neither read a brief there nor write a report there, and one that reaches back to your path has broken isolation. You own the workspace; the implementer never touches it:
+   - **Brief:** paste the task's full brief text inline in the prompt, not a brief-file path.
+   - **Report:** have the implementer return its full report in its final message, and write it to the task's report file yourself. Fix-round reports are appended the same way.
+   - **Review package:** run `bash scripts/review-package PLAN_FILE BASE <agent branch head>` by its absolute path from your own working tree. Worktree branches share the repository's objects, so the range resolves there.
+   - **Anything else the prompt names** must be tracked and committed; check with `git status`.
 
 2. **Verify isolation after dispatch.** When the subagent returns, check the tool result for a `worktreePath` and `worktreeBranch`. If these are missing but the agent reports making commits, assume isolation failed — the agent likely operated on the parent working tree, and when multiple agents are dispatched in parallel, may have cross-contaminated with sibling agents. Signs of broken isolation:
    - Agent reports `Branch: master` (or whatever the parent branch is) instead of a `worktree-agent-*` branch.
