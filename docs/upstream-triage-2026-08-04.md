@@ -59,10 +59,3 @@ CLAUDE.md.
 - Parallel Dispatch (Worktree Isolation) section in SDD + softened red flag
   (unless #1534 lands upstream).
 - dev/ tooling, tracked .claude/settings.json, `+probe1` version suffix.
-
-## Open design debt
-
-- docs/sdd-artifact-conventions-reconciliation.md: still accurate post-merge;
-  sharper now that Finish rm -rf's the plan workspace (point 1) and worktree
-  invisibility of git-ignored briefs (point 4) is exactly what the Parallel
-  Dispatch checklist warns about.
