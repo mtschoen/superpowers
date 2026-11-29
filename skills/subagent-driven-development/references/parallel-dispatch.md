@@ -15,7 +15,7 @@ Run this check **before every parallel dispatch batch**:
 
 1. **The plan's workspace is invisible to a worktree.** A worktree checks out from a git commit, so untracked and git-ignored files in your working tree do not exist there. The plan's workspace (`.superpowers/sdd/<plan-basename>/`) is git-ignored, so a worktree-isolated implementer can neither read a brief there nor write a report there, and one that reaches back to your path has broken isolation. You own the workspace; the implementer never touches it:
    - **Brief:** paste the task's full brief text inline in the prompt, not a brief-file path.
-   - **Report:** have the implementer return its full report in its final message, and write it to the task's report file yourself. Fix-round reports are appended the same way.
+   - **Report:** have the implementer return its full report in its final message, and write it to the task's report file yourself. Fix-round reports are appended the same way. Edit the filled implementer prompt to match: in "After Review Findings" and "Report Format", replace every instruction to write to or name the report file, and the 15-line limit, with "put the full report in your final message", and keep the status line and commit list.
    - **Review package:** run `bash scripts/review-package PLAN_FILE BASE <agent branch head>` by its absolute path from your own working tree. Worktree branches share the repository's objects, so the range resolves there.
    - **Anything else the prompt names** must be tracked and committed; check with `git status`.
 

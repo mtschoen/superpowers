@@ -115,20 +115,22 @@ doc statement false (a renamed flag in the README, a changed command in
 CLAUDE.md, a stale docstring)? Fix drift now, in this branch, before it
 merges. See the docs-update skill for the per-surface check.
 
-**2. Delete the plan and spec files this branch added.** List them from
-the diff, not from memory, so a plan nobody mentioned is still caught:
+**2. Delete this work's plan and spec files.** Start from the diff, not
+from memory, so a plan nobody mentioned is still caught:
 
 ```bash
 git diff --name-only --diff-filter=A <base>..HEAD -- docs/superpowers/plans docs/superpowers/specs
 ```
 
-If your human partner keeps plans elsewhere, the files are the plan and
-the spec its header's `Spec:` line names.
+Add the plan you executed and the spec its header's `Spec:` line names
+when they are still in the tree but not listed. The diff misses files
+committed before the branch was created, and plans your human partner
+keeps elsewhere.
 
 If insight was folded in:
 
 ```bash
-git rm <plan and spec files listed above>
+git rm <plan and spec files from step 2>
 git add <docs touched in step 1>
 git commit -m "docs: <feature> (dispose plan, fold insight into <doc>)"
 ```
@@ -136,7 +138,7 @@ git commit -m "docs: <feature> (dispose plan, fold insight into <doc>)"
 If no docs were touched:
 
 ```bash
-git rm <plan and spec files listed above>
+git rm <plan and spec files from step 2>
 git commit -m "chore: remove implementation plan for <feature>"
 ```
 
