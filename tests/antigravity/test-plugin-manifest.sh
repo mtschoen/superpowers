@@ -101,9 +101,9 @@ PY
 if command -v agy >/dev/null 2>&1; then
   output="$(agy plugin validate "$REPO_ROOT" 2>&1)" \
     || { echo "$output" >&2; echo "FAIL: agy plugin validate failed" >&2; exit 1; }
-  grep -q '\[ok\]' <<<"$output" \
-    || { echo "$output" >&2; echo "FAIL: agy plugin validate did not report [ok]" >&2; exit 1; }
-  grep -qE 'skills +: [0-9]+ processed' <<<"$output" \
+  grep -qE '\[ok\]|Validation passed' <<<"$output" \
+    || { echo "$output" >&2; echo "FAIL: agy plugin validate did not report success" >&2; exit 1; }
+  grep -qE 'skills +: [1-9][0-9]* processed|skills +[1-9][0-9]*( |$)' <<<"$output" \
     || { echo "$output" >&2; echo "FAIL: agy found no skills" >&2; exit 1; }
 else
   echo "SKIP: agy not on PATH; not running agy plugin validate"
